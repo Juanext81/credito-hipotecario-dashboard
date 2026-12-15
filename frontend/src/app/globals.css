@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system tokens and base styles */
+@import "../styles/globals.css";

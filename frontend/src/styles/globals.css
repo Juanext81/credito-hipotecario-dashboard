@@ -1,0 +1,67 @@
+/*
+ * Design system CSS custom properties
+ * Feature: credito-hipotecario-dashboard
+ * All palette tokens for use with var(--color-*) in arbitrary Tailwind values
+ * and in plain CSS/Sass alike.
+ */
+
+:root {
+  /* ── Primary — yellow family ───────────────────── */
+  --color-primary:          #F5C500;
+  --color-primary-bright:   #FFD700;
+  --color-primary-tint:     #FFF3B0;
+
+  /* ── Danger / Accent — red family ──────────────── */
+  --color-danger:           #C0392B;
+  --color-danger-medium:    #E74C3C;
+  --color-danger-tint:      #FADBD8;
+
+  /* ── Neutral — near-black to off-white ─────────── */
+  --color-black:            #0D0D0D;
+  --color-dark-bg:          #1A1A1A;
+  --color-surface:          #2C2C2C;
+  --color-border:           #4A4A4A;
+  --color-off-white:        #F5F5F5;
+
+  /* ── Status ─────────────────────────────────────── */
+  --color-status-approved:    #F5C500;
+  --color-status-rejected:    #C0392B;
+  --color-status-pending:     #E67E22;
+  --color-status-conditional: #FFF3B0;
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Dark mode is applied via the "class" strategy (class="dark" on <html>).
+ * The app is dark-first: the base background is near-black by default.
+ */
+html {
+  background-color: var(--color-black);
+  color: var(--color-off-white);
+}
+
+html.dark {
+  background-color: var(--color-black);
+  color: var(--color-off-white);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-black);
+  color: var(--color-off-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Global focus ring — yellow at 2 px, matches WCAG AA 8.5:1 on black */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
