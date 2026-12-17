@@ -3,7 +3,7 @@
 /**
  * Login page — full design-system styling.
  *
- * Layout:  full-screen centered flex column on #0D0D0D background.
+ * Layout:  full-screen centered flex column on #0F172A background.
  * Card:    Card component with yellow top-border accent, max-w-sm.
  * Brand:   "CH" monogram (Space Grotesk, yellow, large) + subtitle.
  * Form:    email + password via Input component; submit via Button (primary,
@@ -61,7 +61,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-brand-black px-4 py-8">
+    <main className="min-h-screen flex items-center justify-center bg-brand-bg-base px-4 py-8">
       <div className="w-full max-w-sm">
         {/* ── Brand block ─────────────────────────────────── */}
         <div className="flex flex-col items-center mb-8 select-none">

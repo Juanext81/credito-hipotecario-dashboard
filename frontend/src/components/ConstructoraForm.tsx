@@ -205,7 +205,7 @@ export function ConstructoraForm({
     <>
       {/* ── Dark overlay ──────────────────────────────────────────────── */}
       <div
-        className="fixed inset-0 z-40 bg-brand-black/80"
+        className="fixed inset-0 z-40 bg-brand-bg-base/80"
         aria-hidden="true"
         onClick={() => !submitting && onClose()}
       />
@@ -217,7 +217,7 @@ export function ConstructoraForm({
         aria-label={isEdit ? "Editar Constructora" : "Nueva Constructora"}
         className={[
           "fixed right-0 top-0 z-50 h-full w-full max-w-[400px]",
-          "bg-[#1A1A1A] shadow-2xl flex flex-col",
+          "bg-[#1E293B] shadow-2xl flex flex-col",
           "border-l border-brand-border",
           /* Slide-in animation via Tailwind translate */
           "transition-transform duration-300 ease-out translate-x-0",

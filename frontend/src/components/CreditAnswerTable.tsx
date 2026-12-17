@@ -181,7 +181,7 @@ function StatusSelect({ rowId, current, isAdmin, onStatusChange }: StatusSelectP
           aria-label="Cambiar estado"
           className={[
             "rounded-md px-2 py-1 text-xs font-medium",
-            "bg-[#1A1A1A] border border-brand-primary text-brand-off-white",
+            "bg-[#1E293B] border border-brand-primary text-brand-off-white",
             "focus:outline-none focus:ring-2 focus:ring-brand-primary",
             "disabled:opacity-50 disabled:cursor-not-allowed",
           ].join(" ")}
@@ -433,7 +433,7 @@ export function CreditAnswerTable({ filters, refreshKey = 0 }: Props) {
           <div className="relative">
             {/* Loading overlay while data refreshes */}
             {isLoading && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center bg-brand-black/60 rounded-lg">
+              <div className="absolute inset-0 z-10 flex items-center justify-center bg-brand-bg-base/60 rounded-lg">
                 <Spinner size="md" label="Actualizando" />
               </div>
             )}
@@ -459,7 +459,7 @@ export function CreditAnswerTable({ filters, refreshKey = 0 }: Props) {
                 }}
                 className={[
                   "rounded-md px-2 py-1 text-xs",
-                  "bg-[#1A1A1A] border border-brand-border text-brand-off-white",
+                  "bg-[#1E293B] border border-brand-border text-brand-off-white",
                   "focus:outline-none focus:ring-2 focus:ring-brand-primary",
                 ].join(" ")}
               >

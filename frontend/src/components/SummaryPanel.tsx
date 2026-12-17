@@ -98,15 +98,15 @@ const STAT_CARDS: StatCardConfig[] = [
     key: "approved",
     label: "Aprobadas",
     countClass: "text-brand-primary",
-    accentHex: "#F5C500",
-    topBorderStyle: { borderTop: "4px solid #F5C500" },
+    accentHex: "#F0A500",
+    topBorderStyle: { borderTop: "4px solid #F0A500" },
   },
   {
     key: "rejected",
     label: "Rechazadas",
     countClass: "text-brand-danger",
-    accentHex: "#C0392B",
-    topBorderStyle: { borderTop: "4px solid #C0392B" },
+    accentHex: "#DC2626",
+    topBorderStyle: { borderTop: "4px solid #DC2626" },
   },
   {
     key: "pending",
@@ -201,7 +201,7 @@ export function SummaryPanel({
       </div>
 
       {/* ── Last updated ───────────────────────────────────────────────── */}
-      <p className="text-xs mt-4 text-right" style={{ color: "#4A4A4A" }}>
+      <p className="text-xs mt-4 text-right" style={{ color: "#64748B" }}>
         Actualizado: {lastUpdated}
       </p>
     </section>

@@ -480,7 +480,7 @@ export function AIAgentPanel() {
                     className={[
                       "border border-brand-primary text-brand-primary",
                       "rounded-full text-sm px-3 py-1",
-                      "hover:bg-brand-primary hover:text-brand-black",
+                      "hover:bg-brand-primary hover:text-brand-bg-base",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                       "disabled:opacity-40 disabled:cursor-not-allowed",
                       "transition-colors",

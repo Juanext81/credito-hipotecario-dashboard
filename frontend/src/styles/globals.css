@@ -1,57 +1,62 @@
 /*
- * Design system CSS custom properties
+ * Design system CSS custom properties — v2 (lighter slate palette)
  * Feature: credito-hipotecario-dashboard
- * All palette tokens for use with var(--color-*) in arbitrary Tailwind values
- * and in plain CSS/Sass alike.
  */
 
 :root {
-  /* ── Primary — yellow family ───────────────────── */
-  --color-primary:          #F5C500;
-  --color-primary-bright:   #FFD700;
-  --color-primary-tint:     #FFF3B0;
+  /* ── Primary — warm amber-yellow ──────────────────── */
+  --color-primary:        #F0A500;
+  --color-primary-soft:   #F7C948;
+  --color-primary-tint:   #FEF3C7;
+  --color-primary-muted:  #92650A;
 
-  /* ── Danger / Accent — red family ──────────────── */
-  --color-danger:           #C0392B;
-  --color-danger-medium:    #E74C3C;
-  --color-danger-tint:      #FADBD8;
+  /* ── Danger — red ──────────────────────────────────── */
+  --color-danger:         #DC2626;
+  --color-danger-soft:    #EF4444;
+  --color-danger-tint:    #FEE2E2;
 
-  /* ── Neutral — near-black to off-white ─────────── */
-  --color-black:            #0D0D0D;
-  --color-dark-bg:          #1A1A1A;
-  --color-surface:          #2C2C2C;
-  --color-border:           #4A4A4A;
-  --color-off-white:        #F5F5F5;
+  /* ── Neutral — slate dark theme ────────────────────── */
+  --color-bg-base:        #0F172A;   /* slate-900 */
+  --color-bg-raised:      #1E293B;   /* slate-800 */
+  --color-bg-card:        #334155;   /* slate-700 */
+  --color-bg-hover:       #475569;   /* slate-600 */
 
-  /* ── Status ─────────────────────────────────────── */
-  --color-status-approved:    #F5C500;
-  --color-status-rejected:    #C0392B;
-  --color-status-pending:     #E67E22;
-  --color-status-conditional: #FFF3B0;
+  --color-border-subtle:  #334155;
+  --color-border-strong:  #64748B;
 
-  /* ── Typography ──────────────────────────────────── */
+  --color-text-base:      #F1F5F9;   /* slate-100 */
+  --color-text-muted:     #94A3B8;   /* slate-400 */
+  --color-text-faint:     #64748B;   /* slate-500 */
+
+  /* ── Status ─────────────────────────────────────────── */
+  --color-approved:       #F0A500;
+  --color-rejected:       #DC2626;
+  --color-pending:        #D97706;
+  --color-conditional:    #0EA5E9;
+
+  /* ── Accent ─────────────────────────────────────────── */
+  --color-accent:         #0EA5E9;
+  --color-accent-tint:    #E0F2FE;
+
+  /* ── Typography ─────────────────────────────────────── */
   --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-/*
- * Dark mode is applied via the "class" strategy (class="dark" on <html>).
- * The app is dark-first: the base background is near-black by default.
- */
 html {
-  background-color: var(--color-black);
-  color: var(--color-off-white);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-base);
 }
 
 html.dark {
-  background-color: var(--color-black);
-  color: var(--color-off-white);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-base);
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-black);
-  color: var(--color-off-white);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -60,8 +65,14 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
 
-/* Global focus ring — yellow at 2 px, matches WCAG AA 8.5:1 on black */
+/* Global focus ring — amber-yellow, WCAG AA */
 *:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+/* Smooth scrollbar on dark */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-faint); }

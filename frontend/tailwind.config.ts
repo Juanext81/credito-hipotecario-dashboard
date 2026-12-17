@@ -11,36 +11,48 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          // Primary — yellow family
-          primary: "#F5C500",
-          "primary-bright": "#FFD700",
-          "primary-tint": "#FFF3B0",
+          // ── Primary — warm amber-yellow ──────────────────────────────
+          primary:        "#F0A500",   // main CTA yellow (less neon, more warm)
+          "primary-soft": "#F7C948",   // lighter hover state
+          "primary-tint": "#FEF3C7",   // very light background tint (amber-100-ish)
+          "primary-muted":"#92650A",   // dark text on yellow bg
 
-          // Danger / Accent — red family
-          danger: "#C0392B",
-          "danger-medium": "#E74C3C",
-          "danger-tint": "#FADBD8",
+          // ── Danger — red family ───────────────────────────────────────
+          danger:         "#DC2626",   // red-600
+          "danger-soft":  "#EF4444",   // red-500 hover
+          "danger-tint":  "#FEE2E2",   // red-100 light background
+          "danger-muted": "#7F1D1D",   // dark red text on tint bg
 
-          // Neutral — near-black to off-white
-          black: "#0D0D0D",
-          "dark-bg": "#1A1A1A",
-          surface: "#2C2C2C",
-          border: "#4A4A4A",
-          "off-white": "#F5F5F5",
+          // ── Neutral — slate-based dark theme ─────────────────────────
+          // Backgrounds (darkest → lightest)
+          "bg-base":    "#0F172A",   // slate-900  — page background
+          "bg-raised":  "#1E293B",   // slate-800  — sidebar / header
+          "bg-card":    "#334155",   // slate-700  — card surface
+          "bg-hover":   "#475569",   // slate-600  — hover states
 
-          // Status
-          approved: "#F5C500",
-          rejected: "#C0392B",
-          pending: "#E67E22",
-          conditional: "#FFF3B0",
+          // Borders
+          "border-subtle": "#334155",   // slate-700
+          "border-strong": "#64748B",   // slate-500
+
+          // Text
+          "text-base":    "#F1F5F9",   // slate-100  — primary text
+          "text-muted":   "#94A3B8",   // slate-400  — secondary text
+          "text-faint":   "#64748B",   // slate-500  — placeholders / labels
+
+          // ── Status ───────────────────────────────────────────────────
+          approved:    "#F0A500",   // warm yellow
+          rejected:    "#DC2626",   // red-600
+          pending:     "#D97706",   // amber-600
+          conditional: "#0EA5E9",   // sky-500 — different from yellow for clarity
+
+          // ── Accent — teal for AI / info ──────────────────────────────
+          accent:        "#0EA5E9",   // sky-500
+          "accent-tint": "#E0F2FE",   // sky-100
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans:    ["var(--font-inter)",         "ui-sans-serif", "system-ui", "sans-serif"],
         heading: ["var(--font-space-grotesk)", "ui-sans-serif", "system-ui", "sans-serif"],
-      },
-      backgroundColor: {
-        DEFAULT: "#0D0D0D",
       },
     },
   },
