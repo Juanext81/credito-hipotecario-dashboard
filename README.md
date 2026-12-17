@@ -1,8 +1,8 @@
-# Crédito Hipotecario Dashboard
+# Credito Hipotecario Dashboard
 
 Full-stack mortgage credit management system for Chilean banking operations. Manages credit answers across multiple *constructoras* with an embedded AI agent.
 
-**Stack:** Next.js 14 · FastAPI · PostgreSQL 16 · Redis · Celery · LangChain
+**Stack:** Next.js 14 Â· FastAPI Â· PostgreSQL 16 Â· Redis Â· Celery Â· LangChain
 
 ---
 
@@ -21,22 +21,22 @@ Full-stack mortgage credit management system for Chilean banking operations. Man
 
 ```
 .
-┌─ frontend/                   Next.js 14 -- TypeScript, Tailwind CSS
-│   ┌─ src/app/                App Router pages
-│   ┌─ src/components/ui/      Button, Badge, Card, Input, Modal, Table, Spinner, Toast
-│   ┌⒀ src/components/layout/  Sidebar, Header, PageWrapper
-│   └"�� src/providers/          AuthProvider (JWT in-memory + HttpOnly refresh cookie)
-├─ backend/                    FastAPI -- Python 3.12
-   ┌⒀ app/routers/            auth, constructoras, credit_answers, ai, batch_import, health
-   ┌⒀ app/models/             SQLAlchemy ORM
+â”Œâ”€ frontend/                   Next.js 14 -- TypeScript, Tailwind CSS
+â”‚   â”Œâ”€ src/app/                App Router pages
+â”‚   â”Œâ”€ src/components/ui/      Button, Badge, Card, Input, Modal, Table, Spinner, Toast
+â”‚   â”Œâ’€ src/components/layout/  Sidebar, Header, PageWrapper
+â”‚   â””"”€ src/providers/          AuthProvider (JWT in-memory + HttpOnly refresh cookie)
+â”œâ”€ backend/                    FastAPI -- Python 3.12
+   â”Œâ’€ app/routers/            auth, constructoras, credit_answers, ai, batch_import, health
+   â”Œâ’€ app/models/             SQLAlchemy ORM
    iapp/services/          Business logic
    iapp/agent/             LangChain tools + LangGraph agent
    iapp/worker/            Celery tasks
    iapp/utils/             AES-256 crypto, PII masking
    iapp/seed.py            Reproducible test data
    ialembic/               Migrations
-├─ scripts/
-   └"�� provision_aws_demo.py   Create RDS on AWS + migrate + seed
+â”œâ”€ scripts/
+   â””"”€ provision_aws_demo.py   Create RDS on AWS + migrate + seed
 ```
 
 ---
