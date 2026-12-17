@@ -4,6 +4,11 @@ Wires the four LangChain tools into a ReAct-style LangGraph agent.
 Outbound LLM requests contain only tool outputs (aggregated/anonymized
 data from views), never raw PII.
 
+Supported LLM_PROVIDER values:
+  google_genai  — Gemini 1.5 Flash (free tier)  ← default
+  openai        — GPT-4o-mini
+  anthropic     — Claude 3 Haiku
+
 Requirements: 4.1, 4.5, 4.7
 Property 16: AI Agent No PII Leakage
 """
@@ -13,7 +18,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage
 from langchain_core.language_models import BaseChatModel
 from langgraph.prebuilt import create_react_agent
 
@@ -40,9 +45,23 @@ _TOOLS = [
 
 
 def _get_llm() -> BaseChatModel:
-    """Return an LLM instance based on the LLM_PROVIDER environment variable."""
-    provider = os.environ.get("LLM_PROVIDER", "openai").lower()
+    """Return an LLM instance based on LLM_PROVIDER env var.
+
+    Defaults to google_genai (Gemini 1.5 Flash — free tier).
+    Set LLM_API_KEY to your Google AI Studio API key.
+    Get a free key at: https://aistudio.google.com/app/apikey
+    """
+    provider = os.environ.get("LLM_PROVIDER", "google_genai").lower()
     api_key = os.environ.get("LLM_API_KEY", "")
+
+    if provider == "google_genai":
+        from langchain_google_genai import ChatGoogleGenerativeAI
+        return ChatGoogleGenerativeAI(
+            model="gemini-1.5-flash",   # free tier model
+            google_api_key=api_key,
+            temperature=0,
+            convert_system_message_to_human=True,  # Gemini requires this
+        )
 
     if provider == "openai":
         from langchain_openai import ChatOpenAI
@@ -50,9 +69,14 @@ def _get_llm() -> BaseChatModel:
 
     if provider == "anthropic":
         from langchain_anthropic import ChatAnthropic
-        return ChatAnthropic(model="claude-3-haiku-20240307", api_key=api_key, temperature=0)
+        return ChatAnthropic(
+            model="claude-3-haiku-20240307", api_key=api_key, temperature=0
+        )
 
-    raise ValueError(f"Unsupported LLM_PROVIDER: {provider!r}. Use 'openai' or 'anthropic'.")
+    raise ValueError(
+        f"Unsupported LLM_PROVIDER: {provider!r}. "
+        "Use 'google_genai', 'openai', or 'anthropic'."
+    )
 
 
 def build_agent():

@@ -12,7 +12,7 @@ dependencies = [
     "fastapi>=0.111.0",
     "uvicorn[standard]>=0.29.0",
     # Database
-    "sqlalchemy>=2.0.0",
+    "sqlalchemy[asyncio]>=2.0.0",
     "alembic>=1.13.0",
     "psycopg[binary]>=3.1.0",
     # Caching / task queue
@@ -29,6 +29,7 @@ dependencies = [
     "langchain>=0.2.0",
     "langchain-core>=0.2.0",
     "langchain-openai>=0.1.0",
+    "langchain-google-genai>=2.0.0",
     "langgraph>=0.1.0",
     # Encryption
     "cryptography>=42.0.0",
